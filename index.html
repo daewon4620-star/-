@@ -315,7 +315,7 @@
 
     .row-item {
       display: grid;
-      grid-template-columns: 92px 1fr;
+      grid-template-columns: 100px 1fr;
       gap: 10px;
       padding: 9px 4px;
       border-bottom: 1px solid var(--border-line);
@@ -430,7 +430,7 @@
     /* 교회 소식 & 계좌 안내 */
     .news-item {
       display: grid;
-      grid-template-columns: 78px 1fr;
+      grid-template-columns: 84px 1fr;
       gap: 10px;
       padding: 10px 2px;
       border-bottom: 1px solid var(--border-line);
@@ -790,6 +790,11 @@
       border-color: transparent;
     }
 
+    /* 마지막 한 칸이 남을 때는 그 버튼이 한 줄을 다 쓰도록 */
+    .link-grid .link-pill:last-child:nth-child(even) {
+      grid-column: 1 / -1;
+    }
+
     .intro-block {
       margin-top: 14px;
       padding: 12px 14px;
@@ -1104,7 +1109,7 @@
             <div class="news-desc">다음 주일은 대림절 넷째 주일입니다. 대림절은 성탄절 전 4주 동안, 이 땅에 아기 예수로 오신 주님의 초림을 기억하고, 영광 중에 다시 오실 주님의 재림을 사모하며 기다리는 거룩한 절기입니다.</div>
           </div>
           <div class="news-item">
-            <div class="news-tag">수요<br />성경공부</div>
+            <div class="news-tag">수요성경공부</div>
             <div class="news-desc">수요 성경공부가 진행 중입니다.<br />과목 · 하나님의 구원 경영<br />매주 수요일 오전 10시</div>
           </div>
           <div class="news-item">
