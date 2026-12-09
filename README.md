@@ -2,7 +2,7 @@
 
 대한예수교장로회 만나교회(전남 광양시 무등길 13-3) 주보를 휴대폰에서 보기 좋게 만든 웹 페이지입니다.
 
-- 웹 주소: https://daewon4620-star.github.io/jubo/
+- 웹 주소: https://daewon4620-star.github.io/-/
 - 올린 날: 2026년 12월 9일 (대림절 셋째 주일 · 12월 13일 주보)
 - 구성: `index.html` (한 장), `logo.png` (교회 로고)
 
