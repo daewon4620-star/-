@@ -1511,114 +1511,165 @@
 
   <script>
     (function () {
-      const cards = Array.from(document.querySelectorAll(".jubo-card"));
-      const railBtns = Array.from(document.querySelectorAll(".rail-btn"));
-      const pageIndicator = document.getElementById("pageIndicator");
-      const total = cards.length;
+      var cards = [];
+      var railBtns = [];
+      var pageIndicator = null;
+      var total = 0;
+      var current = 0;
 
-      function setActive(pageNum) {
-        current = Number(pageNum);
-        pageIndicator.textContent = pageNum + " / " + total;
-        railBtns.forEach((btn, idx) => {
-          btn.classList.toggle("active", idx + 1 === Number(pageNum));
-        });
+      function init() {
+        var list = document.querySelectorAll(".jubo-card");
+        var i;
+        for (i = 0; i < list.length; i++) cards.push(list[i]);
+        var btns = document.querySelectorAll(".rail-btn");
+        for (i = 0; i < btns.length; i++) railBtns.push(btns[i]);
+        pageIndicator = document.getElementById("pageIndicator");
+        total = cards.length;
+        if (!total || !pageIndicator) return false;
+        current = 0;
+        computeActive();
+        bindScroll();
+        return true;
       }
 
-      let current = 0;
-
-      function goTo(el) {
-        const pageNum = el.getAttribute("data-page");
-        if (pageNum) setActive(pageNum);
-        const topbar = document.querySelector(".topbar");
-        const offset = (topbar ? topbar.offsetHeight : 0) + 12;
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
-        const y = Math.max(0, el.getBoundingClientRect().top + scrollTop - offset);
-        try {
-          window.scrollTo({ top: y, behavior: "smooth" });
-        } catch (e) {
-          window.scrollTo(0, y);
+      function setActive(pageNum) {
+        var n = Number(pageNum);
+        if (!n) return;
+        current = n;
+        if (pageIndicator) pageIndicator.innerHTML = n + ' <span style="opacity:.55">/ ' + total + '</span>';
+        var i;
+        for (i = 0; i < railBtns.length; i++) {
+          if (i + 1 === n) railBtns[i].className = "rail-btn active";
+          else railBtns[i].className = "rail-btn";
         }
       }
 
-      railBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const el = document.getElementById(btn.getAttribute("data-target"));
-          if (el) goTo(el);
-        });
-      });
-
-      // 스크롤 위치를 직접 보고 현재 장을 판단 (모바일·인앱 브라우저 대응)
       function computeActive() {
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        const line = vh * 0.4;
-        let best = 1;
-        let bestScore = Infinity;
-        cards.forEach((c, i) => {
-          const r = c.getBoundingClientRect();
-          if (r.height === 0) return;
-          const pageNum = Number(c.getAttribute("data-page")) || i + 1;
-          let score;
+        if (!total) return;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        var line = vh * 0.4;
+        var best = 1;
+        var bestScore = 999999;
+        var i;
+        for (i = 0; i < cards.length; i++) {
+          var r = cards[i].getBoundingClientRect();
+          if (!r.height) continue;
+          var pageNum = Number(cards[i].getAttribute("data-page")) || (i + 1);
+          var score;
           if (r.top <= line && r.bottom >= line) score = -1;
           else score = Math.min(Math.abs(r.top - line), Math.abs(r.bottom - line));
           if (score < bestScore) {
             bestScore = score;
             best = pageNum;
           }
-        });
+        }
         if (best !== current) setActive(best);
       }
 
-      let ticking = false;
+      function goTo(el) {
+        var pageNum = el.getAttribute("data-page");
+        if (pageNum) setActive(pageNum);
+        var topbar = document.querySelector(".topbar");
+        var offset = (topbar ? topbar.offsetHeight : 0) + 12;
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        var y = Math.max(0, el.getBoundingClientRect().top + scrollTop - offset);
+        try {
+          window.scrollTo({ top: y, behavior: "smooth" });
+        } catch (e) {
+          window.scrollTo(0, y);
+        }
+        setTimeout(computeActive, 400);
+        setTimeout(computeActive, 900);
+      }
+
+      var ticking = false;
+      var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+
       function onScroll() {
         if (ticking) return;
         ticking = true;
-        window.requestAnimationFrame(function () {
+        raf(function () {
           ticking = false;
           computeActive();
         });
       }
 
-      window.addEventListener("scroll", onScroll, { passive: true });
-      document.addEventListener("scroll", onScroll, { passive: true, capture: true });
-      window.addEventListener("resize", onScroll);
-      window.addEventListener("orientationchange", function () {
-        setTimeout(computeActive, 300);
-      });
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener("resize", onScroll);
-        window.visualViewport.addEventListener("scroll", onScroll);
+      function bindScroll() {
+        window.addEventListener("scroll", onScroll, false);
+        document.addEventListener("scroll", onScroll, true);
+        window.addEventListener("touchmove", onScroll, false);
+        window.addEventListener("touchend", onScroll, false);
+        window.addEventListener("resize", onScroll, false);
+        window.addEventListener("orientationchange", function () { setTimeout(computeActive, 300); });
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("scroll", onScroll, false);
+          window.visualViewport.addEventListener("resize", onScroll, false);
+        }
+        // 스크롤 이벤트가 오지 않는 인앱 브라우저 대비
+        setInterval(computeActive, 700);
+
+        for (var i = 0; i < railBtns.length; i++) {
+          (function (btn) {
+            var handler = function () {
+              var el = document.getElementById(btn.getAttribute("data-target"));
+              if (el) goTo(el);
+            };
+            btn.addEventListener("click", handler, false);
+            btn.addEventListener("touchend", function (e) {
+              e.preventDefault();
+              handler();
+            }, false);
+          })(railBtns[i]);
+        }
       }
-      document.addEventListener("touchmove", onScroll, { passive: true });
-      computeActive();
-      setTimeout(computeActive, 500);
-      window.addEventListener("load", computeActive);
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, false);
+      } else {
+        init();
+      }
+      window.addEventListener("load", computeActive, false);
 
       // 말씀데이트 체크 상태 localStorage 연동 (각 항목별 키 분리)
-      const rows = Array.from(document.querySelectorAll(".reading-row"));
-      const countEl = document.getElementById("readingCount");
+      function initReading() {
+        var rows = [];
+        var list = document.querySelectorAll(".reading-row");
+        for (var i = 0; i < list.length; i++) rows.push(list[i]);
+        var countEl = document.getElementById("readingCount");
 
-      function updateReadingUI() {
-        let done = 0;
-        rows.forEach((row) => {
-          const key = row.getAttribute("data-key");
-          const isDone = localStorage.getItem(key) === "1";
-          row.classList.toggle("done", isDone);
-          row.querySelector(".reading-check").textContent = isDone ? "✓" : "";
-          if (isDone) done++;
-        });
-        if (countEl) countEl.textContent = done + " / " + rows.length + " 완료";
+        function updateReadingUI() {
+          var done = 0;
+          for (var k = 0; k < rows.length; k++) {
+            var row = rows[k];
+            var key = row.getAttribute("data-key");
+            var isDone = false;
+            try { isDone = localStorage.getItem(key) === "1"; } catch (e) {}
+            row.className = isDone ? "reading-row done" : "reading-row";
+            var check = row.querySelector(".reading-check");
+            if (check) check.textContent = isDone ? "\u2713" : "";
+            if (isDone) done++;
+          }
+          if (countEl) countEl.textContent = done + " / " + rows.length + " 완료";
+        }
+
+        for (var j = 0; j < rows.length; j++) {
+          (function (row) {
+            row.addEventListener("click", function () {
+              var key = row.getAttribute("data-key");
+              var next = "1";
+              try { next = localStorage.getItem(key) === "1" ? "0" : "1"; localStorage.setItem(key, next); } catch (e) {}
+              updateReadingUI();
+            }, false);
+          })(rows[j]);
+        }
+        updateReadingUI();
       }
 
-      rows.forEach((row) => {
-        row.addEventListener("click", () => {
-          const key = row.getAttribute("data-key");
-          const next = localStorage.getItem(key) === "1" ? "0" : "1";
-          localStorage.setItem(key, next);
-          updateReadingUI();
-        });
-      });
-
-      updateReadingUI();
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initReading, false);
+      } else {
+        initReading();
+      }
     })();
   </script>
 </body>
