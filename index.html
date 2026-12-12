@@ -940,10 +940,28 @@
 
     @media (max-width: 480px) {
       .jubo-stream {
-        padding: 0 38px 0 12px;
+        padding: 0 50px 0 12px;
+        gap: 16px;
       }
       .page-rail {
-        right: 5px;
+        right: 4px;
+        gap: 6px;
+        padding: 8px 5px;
+      }
+      .rail-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+      }
+      .topbar {
+        padding: 8px 14px;
+        padding-top: calc(8px + env(safe-area-inset-top));
+      }
+      .topbar-title {
+        font-size: 14px;
+      }
+      .card-inner {
+        padding: 22px 18px 20px;
       }
     }
   </style>
@@ -1499,36 +1517,81 @@
       const total = cards.length;
 
       function setActive(pageNum) {
+        current = Number(pageNum);
         pageIndicator.textContent = pageNum + " / " + total;
         railBtns.forEach((btn, idx) => {
           btn.classList.toggle("active", idx + 1 === Number(pageNum));
         });
       }
 
+      let current = 0;
+
+      function goTo(el) {
+        const pageNum = el.getAttribute("data-page");
+        if (pageNum) setActive(pageNum);
+        const topbar = document.querySelector(".topbar");
+        const offset = (topbar ? topbar.offsetHeight : 0) + 12;
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+        const y = Math.max(0, el.getBoundingClientRect().top + scrollTop - offset);
+        try {
+          window.scrollTo({ top: y, behavior: "smooth" });
+        } catch (e) {
+          window.scrollTo(0, y);
+        }
+      }
+
       railBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const targetId = btn.getAttribute("data-target");
-          const el = document.getElementById(targetId);
-          if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
+          const el = document.getElementById(btn.getAttribute("data-target"));
+          if (el) goTo(el);
         });
       });
 
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const pageNum = entry.target.getAttribute("data-page");
-                if (pageNum) setActive(pageNum);
-              }
-            });
-          },
-          { rootMargin: "-35% 0px -45% 0px", threshold: 0.01 }
-        );
-        cards.forEach((c) => observer.observe(c));
+      // 스크롤 위치를 직접 보고 현재 장을 판단 (모바일·인앱 브라우저 대응)
+      function computeActive() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const line = vh * 0.4;
+        let best = 1;
+        let bestScore = Infinity;
+        cards.forEach((c, i) => {
+          const r = c.getBoundingClientRect();
+          if (r.height === 0) return;
+          const pageNum = Number(c.getAttribute("data-page")) || i + 1;
+          let score;
+          if (r.top <= line && r.bottom >= line) score = -1;
+          else score = Math.min(Math.abs(r.top - line), Math.abs(r.bottom - line));
+          if (score < bestScore) {
+            bestScore = score;
+            best = pageNum;
+          }
+        });
+        if (best !== current) setActive(best);
       }
+
+      let ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          ticking = false;
+          computeActive();
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      document.addEventListener("scroll", onScroll, { passive: true, capture: true });
+      window.addEventListener("resize", onScroll);
+      window.addEventListener("orientationchange", function () {
+        setTimeout(computeActive, 300);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", onScroll);
+        window.visualViewport.addEventListener("scroll", onScroll);
+      }
+      document.addEventListener("touchmove", onScroll, { passive: true });
+      computeActive();
+      setTimeout(computeActive, 500);
+      window.addEventListener("load", computeActive);
 
       // 말씀데이트 체크 상태 localStorage 연동 (각 항목별 키 분리)
       const rows = Array.from(document.querySelectorAll(".reading-row"));
