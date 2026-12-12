@@ -51,6 +51,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 72px;
     }
 
     body {
@@ -886,6 +887,7 @@
     }
 
     .rail-btn {
+      text-decoration: none;
       width: 23px;
       height: 23px;
       border-radius: 50%;
@@ -938,7 +940,30 @@
       border: 1px solid var(--border-line);
     }
 
+    .card-no {
+      display: none;
+    }
+
     @media (max-width: 480px) {
+      .card-no {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 6;
+        min-width: 30px;
+        height: 22px;
+        padding: 0 7px;
+        border-radius: 999px;
+        background: rgba(30, 26, 40, 0.72);
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+      }
       .jubo-stream {
         padding: 0 50px 0 12px;
         gap: 16px;
@@ -985,19 +1010,20 @@
   </header>
 
   <nav class="page-rail" aria-label="주보 페이지 바로가기">
-    <button class="rail-btn active" data-target="page-1" aria-label="1장 표지">1</button>
-    <button class="rail-btn" data-target="page-2" aria-label="2장 예배 순서">2</button>
-    <button class="rail-btn" data-target="page-3" aria-label="3장 말씀 요약">3</button>
-    <button class="rail-btn" data-target="page-4" aria-label="4장 교회 소식">4</button>
-    <button class="rail-btn" data-target="page-5" aria-label="5장 목회 일정">5</button>
-    <button class="rail-btn" data-target="page-6" aria-label="6장 말씀데이트">6</button>
-    <button class="rail-btn" data-target="page-7" aria-label="7장 교회 안내">7</button>
-    <button class="rail-btn" data-target="page-8" aria-label="8장 만나교회 소개">8</button>
+    <a class="rail-btn active" href="#page-1" data-target="page-1" aria-label="1장 표지">1</a>
+    <a class="rail-btn" href="#page-2" data-target="page-2" aria-label="2장 예배 순서">2</a>
+    <a class="rail-btn" href="#page-3" data-target="page-3" aria-label="3장 말씀 요약">3</a>
+    <a class="rail-btn" href="#page-4" data-target="page-4" aria-label="4장 교회 소식">4</a>
+    <a class="rail-btn" href="#page-5" data-target="page-5" aria-label="5장 목회 일정">5</a>
+    <a class="rail-btn" href="#page-6" data-target="page-6" aria-label="6장 말씀데이트">6</a>
+    <a class="rail-btn" href="#page-7" data-target="page-7" aria-label="7장 교회 안내">7</a>
+    <a class="rail-btn" href="#page-8" data-target="page-8" aria-label="8장 만나교회 소개">8</a>
   </nav>
 
   <main class="jubo-stream">
     <!-- 1장: 표지 -->
     <section class="jubo-card cover-card" id="page-1" data-page="1">
+      <div class="card-no">1 / 8</div>
       <div class="card-inner">
         <div class="cover-hero">
           <div class="cover-motto">성령이 주신 하나 됨,<br />우리가 함께 지켜갑니다</div>
@@ -1045,6 +1071,7 @@
 
     <!-- 2장: 주일예배 순서 -->
     <section class="jubo-card" id="page-2" data-page="2">
+      <div class="card-no">2 / 8</div>
       <div class="card-inner">
         <div class="sec-kicker">WORSHIP</div>
         <h2 class="sec-title">함께 드리는 예배 순서</h2>
@@ -1130,6 +1157,7 @@
 
     <!-- 3장: 오늘의 말씀 요약 -->
     <section class="jubo-card" id="page-3" data-page="3">
+      <div class="card-no">3 / 8</div>
       <div class="card-inner">
         <div class="sec-kicker">SERMON SUMMARY</div>
         <h2 class="sec-title">오늘의 말씀 요약</h2>
@@ -1168,6 +1196,7 @@
 
     <!-- 4장: 교회 소식 & 헌금 계좌 -->
     <section class="jubo-card" id="page-4" data-page="4">
+      <div class="card-no">4 / 8</div>
       <div class="card-inner">
         <div class="sec-kicker">CHURCH NEWS</div>
         <h2 class="sec-title">교회 소식</h2>
@@ -1208,6 +1237,7 @@
 
     <!-- 5장: 목회 일정 -->
     <section class="jubo-card" id="page-5" data-page="5">
+      <div class="card-no">5 / 8</div>
       <div class="card-inner">
         <div class="sec-kicker">MINISTRY CALENDAR</div>
         <h2 class="sec-title">목회 일정</h2>
@@ -1294,6 +1324,7 @@
 
     <!-- 6장: 말씀데이트 · 성경통독표 -->
     <section class="jubo-card" id="page-6" data-page="6">
+      <div class="card-no">6 / 8</div>
       <div class="card-inner">
         <div class="sec-kicker">BIBLE READING</div>
         <h2 class="sec-title">말씀데이트 · 성경통독표</h2>
@@ -1349,6 +1380,7 @@
 
     <!-- 7장: 교회 안내 & 소개 -->
     <section class="jubo-card" id="page-7" data-page="7">
+      <div class="card-no">7 / 8</div>
       <div class="card-inner">
         <div class="sec-kicker">CONNECT</div>
         <h2 class="sec-title">만나교회 안내</h2>
@@ -1428,6 +1460,7 @@
 
     <!-- 8장: 만나교회 소개 -->
     <section class="jubo-card" id="page-8" data-page="8">
+      <div class="card-no">8 / 8</div>
       <div class="card-inner">
         <div class="sec-kicker">ABOUT US</div>
         <h2 class="sec-title">만나교회 소개</h2>
@@ -1615,10 +1648,6 @@
               if (el) goTo(el);
             };
             btn.addEventListener("click", handler, false);
-            btn.addEventListener("touchend", function (e) {
-              e.preventDefault();
-              handler();
-            }, false);
           })(railBtns[i]);
         }
       }
