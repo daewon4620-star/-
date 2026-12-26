@@ -364,6 +364,43 @@
       word-break: keep-all;
     }
 
+    /* 7장: 누를 수 있는 연락처 행 (교회 이메일 · 인스타그램) */
+    .row-item.row-link {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 11px 4px;
+      border-radius: 6px;
+    }
+
+    .row-link .row-val {
+      justify-content: flex-start;
+      gap: 4px;
+    }
+
+    .row-link-text {
+      color: var(--brand-green);
+      font-weight: 800;
+      text-decoration: underline;
+      text-decoration-color: var(--brand-gold);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    .row-link-arrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-gold-deep);
+      line-height: 1;
+    }
+
+    .row-link:hover,
+    .row-link:active {
+      background: var(--bg-accent-soft);
+    }
+
     .card-footer-note {
       margin-top: 14px;
       padding-top: 12px;
@@ -680,6 +717,9 @@
     @media (max-width: 360px) {
       .mission-box .motto-box-text {
         font-size: 16px;
+      }
+      .row-item.row-link {
+        grid-template-columns: 86px 1fr;
       }
     }
 
@@ -1558,6 +1598,14 @@
             <div class="row-label">차량 운행</div>
             <div class="row-val">제철 10:10 · 와우 10:15 · 센텀유블레스 10:20</div>
           </div>
+          <a class="row-item row-link" href="mailto:mannagy2022@gmail.com">
+            <span class="row-label">교회 이메일</span>
+            <span class="row-val"><span class="row-link-text">mannagy2022<wbr />@gmail.com</span></span>
+          </a>
+          <a class="row-item row-link" href="https://www.instagram.com/mannagy2022/" target="_blank" rel="noopener">
+            <span class="row-label">인스타그램</span>
+            <span class="row-val"><span class="row-link-text">@mannagy2022</span><span class="row-link-arrow" aria-hidden="true">↗</span></span>
+          </a>
         </div>
 
         <div class="sched-block">
