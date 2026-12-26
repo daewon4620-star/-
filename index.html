@@ -7,25 +7,27 @@
   <title>만나교회 웹 주보</title>
   <style>
     :root {
-      --bg-outer: #f1edf6;
-      --bg-card: #ffffff;
-      --bg-tint: #f8f5fc;
-      --bg-accent-soft: #f5eff9;
-      --text-main: #1f2430;
-      --text-sub: #5d6473;
-      --text-muted: #8a909e;
-      --brand-navy: #1d3557;
-      --brand-purple: #4a2c6b;
-      --brand-rose: #b85d7b;
-      --brand-gold: #b88a3e;
-      --border-line: #e9e4f0;
+      /* 송년주일 · 따뜻한 겨울 크림/아이보리 + 딥그린 · 골드 */
+      --bg-outer: #ede7da;
+      --bg-card: #fffdf8;
+      --bg-tint: #f8f3e6;
+      --bg-accent-soft: #edf2ec;
+      --text-main: #24302a;
+      --text-sub: #5a685f;
+      --text-muted: #8b978d;
+      --brand-green: #1f4d3f;
+      --brand-green-deep: #143a2f;
+      --brand-green-soft: #3d6b59;
+      --brand-gold: #b08a3e;
+      --brand-gold-deep: #8a6425;
+      --brand-gold-light: #d9c28c;
+      --brand-rust: #a65a3a;
+      --border-line: #e8dfcc;
       color-scheme: light;
-      --shadow-card: 0 10px 30px rgba(34, 24, 58, 0.08);
-      --topbar-bg: rgba(255, 255, 255, 0.92);
-      --nav-bg: rgba(255, 255, 255, 0.94);
+      --shadow-card: 0 10px 30px rgba(70, 56, 22, 0.09);
+      --topbar-bg: rgba(255, 253, 248, 0.93);
+      --nav-bg: rgba(255, 253, 248, 0.95);
     }
-
-    
 
     * {
       box-sizing: border-box;
@@ -91,7 +93,7 @@
       padding: 2px 7px;
       border-radius: 999px;
       background: var(--bg-accent-soft);
-      color: var(--brand-purple);
+      color: var(--brand-green);
       border: 1px solid var(--border-line);
     }
 
@@ -132,8 +134,13 @@
       background-repeat: no-repeat;
       background-position: center 54%;
       background-size: 170px auto;
-      opacity: 0.055;
+      opacity: 0.05;
       pointer-events: none;
+    }
+
+    /* 표지 큰 제목 뒤로는 워터마크를 더 옅게 */
+    .cover-card::before {
+      opacity: 0.03;
     }
 
     .card-inner {
@@ -148,27 +155,30 @@
     }
 
     .cover-hero {
-      background: linear-gradient(180deg, #2b1844 0%, #563274 52%, rgba(255, 255, 255, 0) 100%);
-      padding: 22px 20px 18px;
+      position: relative;
+      background: linear-gradient(180deg, #113529 0%, #1c4c3e 54%, #2a6150 100%);
+      padding: 24px 20px 0;
       text-align: center;
       color: #ffffff;
+      overflow: hidden;
     }
-
-    
 
     .cover-motto {
-      font-size: 17px;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 16px;
       line-height: 1.5;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+      color: #efe0b8;
+      margin-bottom: 4px;
+      word-break: keep-all;
     }
 
-    .cover-candles {
-      width: 148px;
-      height: 122px;
-      margin: 0 auto 4px;
+    .cover-scene {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      margin: 0 auto;
       display: block;
     }
 
@@ -180,8 +190,8 @@
     .cover-season {
       font-size: 14px;
       font-weight: 700;
-      color: var(--brand-gold);
-      margin-bottom: 10px;
+      color: var(--brand-gold-deep);
+      margin-bottom: 8px;
       letter-spacing: -0.01em;
     }
 
@@ -190,7 +200,7 @@
       font-weight: 600;
       letter-spacing: 0.02em;
       color: var(--text-muted);
-      margin: -2px 0 16px;
+      margin: 0 0 16px;
     }
 
     .cover-divider {
@@ -204,9 +214,9 @@
       font-family: "Hahmlet", "Pretendard", serif;
       font-size: 26px;
       font-weight: 700;
-      line-height: 1.32;
+      line-height: 1.34;
       letter-spacing: -0.02em;
-      color: var(--brand-purple);
+      color: var(--brand-green-deep);
       margin-bottom: 10px;
       word-break: keep-all;
     }
@@ -215,13 +225,13 @@
       font-size: 15px;
       font-weight: 600;
       color: var(--text-sub);
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
 
-    .cover-subline {
+    .cover-preacher {
       font-size: 13.5px;
-      font-weight: 600;
-      color: var(--brand-gold);
+      font-weight: 700;
+      color: var(--brand-gold-deep);
       margin-bottom: 20px;
     }
 
@@ -255,11 +265,11 @@
     .sec-kicker {
       text-align: center;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--brand-purple);
-      opacity: 0.78;
+      color: var(--brand-gold-deep);
+      opacity: 0.9;
       margin-bottom: 4px;
     }
 
@@ -268,7 +278,7 @@
       font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--text-main);
+      color: var(--brand-green-deep);
       margin-bottom: 4px;
     }
 
@@ -281,7 +291,7 @@
 
     /* 예배 순서 배너 & 2단 표 */
     .worship-banner {
-      background: linear-gradient(135deg, #3c225a, #5c367c);
+      background: linear-gradient(135deg, #17453a, #2e6654);
       color: #ffffff;
       border-radius: 8px;
       padding: 13px 16px;
@@ -307,7 +317,7 @@
 
     .row-item {
       display: grid;
-      grid-template-columns: 100px 1fr;
+      grid-template-columns: 94px 1fr;
       gap: 10px;
       padding: 9px 4px;
       border-bottom: 1px solid var(--border-line);
@@ -320,7 +330,7 @@
     }
 
     .row-item.highlight {
-      background: var(--bg-tint);
+      background: var(--bg-accent-soft);
       border-radius: 6px;
       padding: 9px 8px;
       margin: 2px -4px;
@@ -364,6 +374,18 @@
       line-height: 1.75;
     }
 
+    .card-footer-note strong {
+      color: var(--text-main);
+    }
+
+    .footer-note-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--brand-gold-deep);
+      margin-bottom: 4px;
+    }
+
     .gold-bottom-bar {
       height: 2px;
       margin-top: 14px;
@@ -373,8 +395,8 @@
 
     /* 설교 요약 카드 */
     .sermon-box-head {
-      background: var(--bg-tint);
-      border-left: 3.5px solid var(--brand-purple);
+      background: var(--bg-accent-soft);
+      border-left: 3.5px solid var(--brand-green);
       border-radius: 6px;
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -384,7 +406,8 @@
       font-family: "Hahmlet", "Pretendard", serif;
       font-size: 17px;
       font-weight: 700;
-      color: var(--brand-purple);
+      color: var(--brand-green-deep);
+      word-break: keep-all;
     }
 
     .sermon-box-ref {
@@ -401,11 +424,7 @@
       font-size: 13.5px;
       line-height: 1.75;
       color: var(--text-main);
-    }
-
-    .point-item.conclusion {
-      background: var(--bg-tint);
-      border-color: var(--brand-purple);
+      word-break: keep-all;
     }
 
     .point-list {
@@ -421,12 +440,15 @@
       background: rgba(255, 255, 255, 0.55);
     }
 
-    
+    .point-item.conclusion {
+      background: var(--bg-tint);
+      border-color: var(--brand-green);
+    }
 
     .point-num {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
-      color: var(--brand-rose);
+      color: var(--brand-rust);
       margin-bottom: 2px;
       word-break: keep-all;
     }
@@ -437,45 +459,159 @@
       word-break: keep-all;
     }
 
-    /* 교회 소식 & 계좌 안내 */
+    /* 교회 소식 */
     .news-item {
-      display: grid;
-      grid-template-columns: 84px 1fr;
-      gap: 10px;
-      padding: 10px 2px;
+      padding: 12px 2px 11px;
       border-bottom: 1px solid var(--border-line);
-      font-size: 13.5px;
     }
 
     .news-item:last-child {
       border-bottom: none;
     }
 
-    .news-tag {
-      font-weight: 700;
-      color: var(--brand-purple);
-      font-size: 12.5px;
+    .news-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .news-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--brand-green);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .news-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brand-green-deep);
+      letter-spacing: -0.01em;
       word-break: keep-all;
     }
 
     .news-desc {
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.7;
+      word-break: keep-all;
+      padding-left: 28px;
+    }
+
+    .ord-list {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ord-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: var(--bg-tint);
+      font-size: 13px;
+    }
+
+    .ord-role {
+      font-weight: 800;
+      color: var(--brand-green);
+      font-size: 12.5px;
+      min-width: 52px;
+      flex-shrink: 0;
+    }
+
+    .ord-name {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .study-row {
+      padding: 3px 0;
+    }
+
+    .study-name {
+      display: block;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .study-time {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 1px;
+    }
+
+    .study-ref {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-sub);
+      padding: 4px 8px;
+      border-left: 2px solid var(--brand-gold);
+      background: var(--bg-tint);
+      border-radius: 0 6px 6px 0;
+      word-break: keep-all;
+    }
+
+    .kv-row {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 8px;
+      padding: 3px 0;
+      font-size: 13.5px;
+      align-items: baseline;
+    }
+
+    .kv-k {
+      font-weight: 800;
+      color: var(--brand-green);
+      font-size: 12.5px;
+      word-break: keep-all;
+    }
+
+    .kv-v {
       color: var(--text-main);
       word-break: keep-all;
     }
 
-    .sub-schedule-box {
+    /* 주제 말씀 박스 */
+    .verse-box {
       margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--bg-tint);
-      font-size: 13px;
-      color: var(--text-sub);
+      padding: 14px 14px 12px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fbf5e6, #f7eed8);
+      border: 1px solid var(--border-line);
+      text-align: center;
     }
 
-    .sub-schedule-box strong {
-      display: block;
-      color: var(--text-main);
-      margin-bottom: 4px;
+    .verse-text {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.75;
+      color: var(--brand-green-deep);
+      word-break: keep-all;
+    }
+
+    .verse-ref {
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-gold-deep);
+      letter-spacing: 0.02em;
     }
 
     .account-box {
@@ -483,14 +619,14 @@
       padding: 14px;
       border-radius: 10px;
       border: 1.5px solid var(--brand-gold);
-      background: rgba(184, 138, 62, 0.06);
+      background: rgba(176, 138, 62, 0.06);
       text-align: center;
     }
 
     .account-label {
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--brand-gold);
+      color: var(--brand-gold-deep);
       margin-bottom: 4px;
     }
 
@@ -506,13 +642,13 @@
       margin-top: 3px;
     }
 
-    /* 목회 일정 카드 */
+    /* 표어 박스 · 목회 일정 */
     .motto-box {
       margin-top: 2px;
       margin-bottom: 4px;
       padding: 13px 14px;
       border-radius: 9px;
-      background: linear-gradient(135deg, #3c225a, #5c367c);
+      background: linear-gradient(135deg, #17453a, #2e6654);
       color: #ffffff;
       text-align: center;
     }
@@ -527,9 +663,9 @@
 
     .motto-box-text {
       font-family: "Hahmlet", "Pretendard", serif;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
-      line-height: 1.5;
+      line-height: 1.55;
       word-break: keep-all;
     }
 
@@ -563,7 +699,7 @@
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--brand-gold);
+      color: var(--brand-gold-deep);
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border-line);
       margin-bottom: 4px;
@@ -585,7 +721,7 @@
     .sched-when {
       font-size: 12.5px;
       font-weight: 800;
-      color: var(--brand-purple);
+      color: var(--brand-green);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -618,31 +754,23 @@
       text-align: center;
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--brand-gold);
+      color: var(--brand-gold-deep);
       line-height: 1.75;
       word-break: keep-all;
     }
 
-    .theme-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .theme-chip {
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--bg-tint);
-      border: 1px solid var(--border-line);
-      color: var(--text-sub);
-    }
-
-    .theme-chip b {
-      color: var(--brand-purple);
+    .now-badge {
+      display: inline-block;
+      font-size: 9.5px;
       font-weight: 800;
-      margin-right: 3px;
+      color: #ffffff;
+      background: var(--brand-rust);
+      border-radius: 999px;
+      padding: 1px 6px;
+      margin-left: 5px;
+      vertical-align: 1px;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
     }
 
     .prog-list {
@@ -666,136 +794,87 @@
       font-weight: 800;
     }
 
-    /* 말씀데이트 체크 카드 */
-    .bible-progress-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      color: var(--text-sub);
-      margin-bottom: 10px;
-      padding: 8px 12px;
+    /* 6장: 2026 만나교회 스케치 */
+    .sketch-card {
+      margin-top: 14px;
+      padding: 13px 14px 12px;
+      border-radius: 10px;
       background: var(--bg-tint);
-      border-radius: 8px;
+      border: 1px solid var(--border-line);
+      border-top: 3px solid var(--brand-gold);
     }
 
-    .reading-sec {
-      margin-top: 12px;
-    }
-
-    .reading-sec:first-of-type {
-      margin-top: 0;
-    }
-
-    .reading-sec-head {
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-      padding: 5px 8px;
-      border-radius: 6px;
-      background: var(--bg-accent-soft);
-      border-left: 3px solid var(--brand-gold);
-      margin-bottom: 2px;
-    }
-
-    .reading-sec-num {
+    .sketch-ref {
       font-size: 11.5px;
       font-weight: 800;
-      color: var(--brand-gold);
-      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      color: var(--brand-gold-deep);
+      margin-bottom: 6px;
     }
 
-    .reading-sec-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .reading-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 6px;
-      border-bottom: 1px solid var(--border-line);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .reading-row:last-child {
-      border-bottom: none;
-    }
-
-    .reading-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .reading-check {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      border: 1.5px solid var(--brand-purple);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: #ffffff;
-      flex-shrink: 0;
-      transition: background 0.15s;
-    }
-
-    .reading-row.done .reading-check {
-      background: var(--brand-purple);
-    }
-
-    .reading-row.done .reading-title {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    .reading-title {
-      font-size: 13px;
-      font-weight: 600;
+    .sketch-text {
+      font-size: 13.5px;
+      line-height: 1.8;
       color: var(--text-main);
       word-break: keep-all;
     }
 
-    .reading-ref {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--brand-purple);
-      white-space: nowrap;
-      flex-shrink: 0;
+    .sketch-text + .sketch-text {
+      margin-top: 8px;
     }
 
-    .reading-row.now {
-      background: rgba(184, 93, 123, 0.08);
-      border-radius: 7px;
-      border-bottom-color: transparent;
+    .sketch-sign {
+      margin-top: 10px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand-green);
     }
 
-    .reading-row.now .reading-title {
-      color: var(--brand-rose);
+    .gratitude-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .gratitude-cell {
+      padding: 10px 5px 9px;
+      border-radius: 9px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-line);
+      text-align: center;
+    }
+
+    .gratitude-word {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 15px;
       font-weight: 800;
-    }
-
-    .now-badge {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #ffffff;
-      background: var(--brand-rose);
-      border-radius: 999px;
-      padding: 1px 6px;
-      margin-left: 5px;
-      vertical-align: 1px;
+      color: var(--brand-green);
       letter-spacing: 0.02em;
+      margin-bottom: 3px;
     }
 
-    /* 연결/안내 카드 (마지막 장) */
+    .gratitude-line {
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .sketch-verse {
+      margin-top: 14px;
+      padding: 12px 12px 10px;
+      border-top: 1px solid var(--brand-gold-light);
+      border-bottom: 1px solid var(--brand-gold-light);
+      text-align: center;
+    }
+
+    .sketch-verse .verse-text {
+      font-size: 14.5px;
+    }
+
+    /* 연결/안내 카드 (7장) */
     .link-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -821,7 +900,7 @@
 
     .link-pill.primary {
       grid-column: 1 / -1;
-      background: var(--brand-purple);
+      background: var(--brand-green);
       color: #ffffff;
       border-color: transparent;
     }
@@ -882,9 +961,9 @@
     }
 
     .rail-btn.active {
-      background: var(--brand-purple);
+      background: var(--brand-green);
       color: #ffffff;
-      border-color: var(--brand-purple);
+      border-color: var(--brand-green);
       transform: scale(1.08);
     }
 
@@ -905,19 +984,6 @@
       border: 1px solid var(--border-line);
     }
 
-    .edit-prompt-btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--bg-accent-soft);
-      color: var(--brand-purple);
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid var(--border-line);
-    }
-
     .card-no {
       display: none;
     }
@@ -935,7 +1001,7 @@
         height: 22px;
         padding: 0 7px;
         border-radius: 999px;
-        background: rgba(30, 26, 40, 0.72);
+        background: rgba(20, 34, 28, 0.66);
         color: #ffffff;
         font-size: 11px;
         font-weight: 700;
@@ -982,7 +1048,7 @@
     <div class="topbar-left">
       <img src="logo.png" alt="만나교회 로고" class="topbar-logo" />
       <span class="topbar-title">만나교회 주보</span>
-      <span class="topbar-badge">12.20</span>
+      <span class="topbar-badge">12.27</span>
     </div>
     <div class="topbar-page" id="pageIndicator">1 / 8</div>
   </header>
@@ -993,7 +1059,7 @@
     <a class="rail-btn" href="#page-3" data-target="page-3" aria-label="3장 말씀 요약">3</a>
     <a class="rail-btn" href="#page-4" data-target="page-4" aria-label="4장 교회 소식">4</a>
     <a class="rail-btn" href="#page-5" data-target="page-5" aria-label="5장 목회 일정">5</a>
-    <a class="rail-btn" href="#page-6" data-target="page-6" aria-label="6장 말씀데이트">6</a>
+    <a class="rail-btn" href="#page-6" data-target="page-6" aria-label="6장 2026 만나교회 스케치">6</a>
     <a class="rail-btn" href="#page-7" data-target="page-7" aria-label="7장 교회 안내">7</a>
     <a class="rail-btn" href="#page-8" data-target="page-8" aria-label="8장 만나교회 소개">8</a>
   </nav>
@@ -1004,44 +1070,110 @@
       <div class="card-no">1 / 8</div>
       <div class="card-inner">
         <div class="cover-hero">
-          <div class="cover-motto">성령이 주신 하나 됨,<br />우리가 함께 지켜갑니다</div>
-          <!-- 대림절 넷째 주일 촛불 4개 일러스트 (보라 3 · 장밋빛 1) -->
-          <svg class="cover-candles" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="80" cy="114" rx="62" ry="8" fill="rgba(255,255,255,0.12)" />
-            <!-- 첫째 초 -->
-            <rect x="20" y="60" width="18" height="52" rx="4" fill="#8B5CF6" />
-            <rect x="20" y="60" width="18" height="7" rx="3" fill="#C4B5FD" opacity="0.55" />
-            <path d="M29 42C29 42 34.5 50.5 34.5 54.5C34.5 57.4 32 59.8 29 59.8C26 59.8 23.5 57.4 23.5 54.5C23.5 50.5 29 42 29 42Z" fill="#FDE047" />
-            <circle cx="29" cy="55" r="2.6" fill="#FEF9C3" />
-            <!-- 둘째 초 -->
-            <rect x="50" y="56" width="18" height="56" rx="4" fill="#7C3AED" />
-            <rect x="50" y="56" width="18" height="7" rx="3" fill="#DDD6FE" opacity="0.5" />
-            <path d="M59 38C59 38 64.5 46.5 64.5 50.5C64.5 53.4 62 55.8 59 55.8C56 55.8 53.5 53.4 53.5 50.5C53.5 46.5 59 38 59 38Z" fill="#FACC15" />
-            <circle cx="59" cy="51" r="2.6" fill="#FEF08A" />
-            <!-- 셋째 초 (장밋빛 · 기쁨의 주일) -->
-            <rect x="80" y="56" width="18" height="56" rx="4" fill="#E17A9B" />
-            <rect x="80" y="56" width="18" height="7" rx="3" fill="#FBCFE8" opacity="0.6" />
-            <path d="M89 38C89 38 94.5 46.5 94.5 50.5C94.5 53.4 92 55.8 89 55.8C86 55.8 83.5 53.4 83.5 50.5C83.5 46.5 89 38 89 38Z" fill="#FDE047" />
-            <circle cx="89" cy="51" r="2.6" fill="#FEF9C3" />
-            <!-- 넷째 초 -->
-            <rect x="110" y="60" width="18" height="52" rx="4" fill="#6D28D9" />
-            <rect x="110" y="60" width="18" height="7" rx="3" fill="#C4B5FD" opacity="0.5" />
-            <path d="M119 42C119 42 124.5 50.5 124.5 54.5C124.5 57.4 122 59.8 119 59.8C116 59.8 113.5 57.4 113.5 54.5C113.5 50.5 119 42 119 42Z" fill="#FDE047" />
-            <circle cx="119" cy="55" r="2.6" fill="#FEF9C3" />
-            <!-- 상록수 잎 장식 -->
-            <path d="M16 110C38 104 58 108 80 114C102 108 122 104 144 110" stroke="#34D399" stroke-width="3" stroke-linecap="round" opacity="0.8" />
-            <circle cx="70" cy="111" r="3.2" fill="#EF4444" />
-            <circle cx="80" cy="113" r="3.4" fill="#DC2626" />
-            <circle cx="90" cy="111" r="3.2" fill="#EF4444" />
+          <div class="cover-motto">영혼을 구원하여 제자 삼는</div>
+          <!-- 송년주일 겨울 밤 일러스트: 달 · 눈 내리는 소나무 · 따뜻한 등불 -->
+          <svg class="cover-scene" viewBox="0 0 300 152" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f5e3ae" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#f5e3ae" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffd98c" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#ffd98c" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="snowHill" x1="150" y1="112" x2="150" y2="152" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f4ecd6" stop-opacity="0.30" />
+                <stop offset="100%" stop-color="#f4ecd6" stop-opacity="0.05" />
+              </linearGradient>
+            </defs>
+
+            <!-- 달 -->
+            <circle cx="232" cy="46" r="38" fill="url(#moonGlow)" />
+            <circle cx="232" cy="46" r="12.5" fill="#f6e6b8" opacity="0.95" />
+
+            <!-- 별 -->
+            <path d="M52 26 L54.2 31.8 L60 34 L54.2 36.2 L52 42 L49.8 36.2 L44 34 L49.8 31.8 Z" fill="#e7cd8d" />
+            <path d="M92 44 L93.4 47.6 L97 49 L93.4 50.4 L92 54 L90.6 50.4 L87 49 L90.6 47.6 Z" fill="#e7cd8d" opacity="0.85" />
+            <path d="M264 20 L265.4 23.6 L269 25 L265.4 26.4 L264 30 L262.6 26.4 L259 25 L262.6 23.6 Z" fill="#e7cd8d" opacity="0.8" />
+            <circle cx="36" cy="52" r="1.6" fill="#e7cd8d" opacity="0.75" />
+            <circle cx="118" cy="20" r="1.4" fill="#e7cd8d" opacity="0.7" />
+            <circle cx="184" cy="20" r="1.7" fill="#e7cd8d" opacity="0.8" />
+            <circle cx="280" cy="60" r="1.4" fill="#e7cd8d" opacity="0.7" />
+            <circle cx="70" cy="14" r="1.2" fill="#e7cd8d" opacity="0.6" />
+            <circle cx="212" cy="12" r="1.2" fill="#e7cd8d" opacity="0.6" />
+
+            <!-- 눈 내리는 점 -->
+            <g fill="#f7f0dd">
+              <circle cx="24" cy="78" r="1.8" opacity="0.55" />
+              <circle cx="58" cy="52" r="1.4" opacity="0.5" />
+              <circle cx="104" cy="66" r="1.6" opacity="0.5" />
+              <circle cx="140" cy="24" r="1.4" opacity="0.55" />
+              <circle cx="198" cy="62" r="1.8" opacity="0.5" />
+              <circle cx="258" cy="84" r="1.6" opacity="0.55" />
+              <circle cx="284" cy="100" r="1.4" opacity="0.5" />
+              <circle cx="16" cy="108" r="1.5" opacity="0.45" />
+              <circle cx="84" cy="98" r="1.3" opacity="0.45" />
+              <circle cx="224" cy="104" r="1.3" opacity="0.45" />
+              <circle cx="120" cy="108" r="1.3" opacity="0.4" />
+              <circle cx="276" cy="120" r="1.5" opacity="0.4" />
+            </g>
+
+            <!-- 눈 언덕 -->
+            <path d="M0 124 C40 114 90 112 150 120 C200 126 250 112 300 122 L300 152 L0 152 Z" fill="url(#snowHill)" />
+
+            <!-- 왼쪽 소나무 -->
+            <rect x="55" y="116" width="4.5" height="14" rx="1.5" fill="#6d4d30" />
+            <path d="M57.2 70 L66 88 H48.4 Z" fill="#3a7764" />
+            <path d="M57.2 82 L69 104 H45.4 Z" fill="#336e5c" />
+            <path d="M57.2 98 L73 126 H41.4 Z" fill="#2d6352" />
+            <path d="M49 88 Q53 85 57.2 88 Q61.4 85 65.4 88" stroke="#f5edd7" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.9" />
+            <path d="M46 104 Q51 101 57.2 104 Q63.4 101 68.4 104" stroke="#f5edd7" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.85" />
+            <path d="M42 126 Q49 122 57.2 126 Q65.4 122 72.4 126" stroke="#f5edd7" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.8" />
+            <circle cx="57.2" cy="73" r="4.4" fill="#f5edd7" opacity="0.95" />
+
+            <!-- 가운데 큰 소나무 -->
+            <rect x="147" y="120" width="6" height="20" rx="2" fill="#6d4d30" />
+            <path d="M150 42 L164 72 H136 Z" fill="#3d7d69" />
+            <path d="M150 64 L171 100 H129 Z" fill="#356f5d" />
+            <path d="M150 88 L178 130 H122 Z" fill="#2d6352" />
+            <path d="M136 72 Q143 67 150 72 Q157 67 164 72" stroke="#f5edd7" stroke-width="2.8" fill="none" stroke-linecap="round" opacity="0.95" />
+            <path d="M129 100 Q139.5 94 150 100 Q160.5 94 171 100" stroke="#f5edd7" stroke-width="2.8" fill="none" stroke-linecap="round" opacity="0.9" />
+            <path d="M122 130 Q136 124 150 130 Q164 124 178 130" stroke="#f5edd7" stroke-width="2.8" fill="none" stroke-linecap="round" opacity="0.85" />
+            <circle cx="150" cy="45.5" r="5.2" fill="#f5edd7" opacity="0.95" />
+            <!-- 장식 전구 -->
+            <circle cx="145" cy="84" r="2.2" fill="#f2d68f" />
+            <circle cx="157" cy="92" r="2.2" fill="#f2d68f" />
+            <circle cx="140" cy="114" r="2.2" fill="#f2d68f" />
+            <circle cx="160" cy="118" r="2.2" fill="#f2d68f" />
+
+            <!-- 오른쪽 소나무 -->
+            <rect x="242" y="120" width="4.5" height="16" rx="1.5" fill="#6d4d30" />
+            <path d="M244 62 L255 86 H233 Z" fill="#3a7764" />
+            <path d="M244 80 L260 108 H228 Z" fill="#336e5c" />
+            <path d="M244 100 L265 128 H223 Z" fill="#2d6352" />
+            <path d="M233 86 Q238.5 82 244 86 Q249.5 82 255 86" stroke="#f5edd7" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.9" />
+            <path d="M228 108 Q236 103 244 108 Q252 103 260 108" stroke="#f5edd7" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.85" />
+            <path d="M223 128 Q233.5 123 244 128 Q254.5 123 265 128" stroke="#f5edd7" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.8" />
+            <circle cx="244" cy="65" r="4.2" fill="#f5edd7" opacity="0.95" />
+
+            <!-- 따뜻한 등불 -->
+            <circle cx="204" cy="118" r="26" fill="url(#lampGlow)" />
+            <path d="M197 111 L211 111 L208 105 L200 105 Z" fill="#c9a45c" />
+            <rect x="199" y="111" width="10" height="13" rx="2" fill="#f7dc98" />
+            <rect x="199" y="111" width="10" height="13" rx="2" stroke="#c9a45c" stroke-width="1.2" fill="none" />
+            <rect x="203" y="124" width="2" height="8" fill="#c9a45c" />
+            <circle cx="204" cy="107" r="1.6" fill="#c9a45c" />
           </svg>
         </div>
 
         <div class="cover-body">
-          <div class="cover-season">2026년 12월 20일 · 대림절 넷째 주일</div>
-          <div class="cover-issue">통권 5권 51호 · 주일예배 오전 11시</div>
+          <div class="cover-season">2026년 12월 27일 · 송년주일</div>
+          <div class="cover-issue">통권 5권 52호 · 주일예배 오전 11시</div>
           <div class="cover-divider"></div>
-          <h1 class="cover-sermon-title">사랑이 찾아왔습니다</h1>
-          <div class="cover-scripture">본문 · 요한일서 4:9-10 (신 392)</div>
+          <h1 class="cover-sermon-title">먼저 들으시고,<br />함께 앉게 하시고</h1>
+          <div class="cover-scripture">본문 · 이사야 65:24~25 (구 1047)</div>
+          <div class="cover-preacher">김경미 목사</div>
 
           <a class="cover-church-mark" href="https://www.youtube.com/@%EB%A7%8C%EB%82%98%EA%B5%90%ED%9A%8C%EA%B9%80%EB%8C%80%EC%9B%90%EB%AA%A9%EC%82%AC" target="_blank" rel="noopener" aria-label="만나교회 유튜브 채널로 이동">
             <img src="manna-logo.png" alt="대한예수교장로회 만나교회" />
@@ -1058,11 +1190,11 @@
       <div class="card-inner">
         <div class="sec-kicker">WORSHIP</div>
         <h2 class="sec-title">함께 드리는 예배 순서</h2>
-        <div class="sec-sub">인도 · 김대원 목사</div>
+        <div class="sec-sub">인도 · 김경미 목사</div>
 
         <div class="worship-banner">
           <div class="worship-banner-time">주일예배 오전 11시</div>
-          <div class="worship-banner-note">12월 20일 · 대림절 넷째 주일</div>
+          <div class="worship-banner-note">12월 27일 · 송년주일</div>
         </div>
 
         <div class="row-list">
@@ -1080,7 +1212,7 @@
           </div>
           <div class="row-item">
             <div class="row-label">성시교독</div>
-            <div class="row-val">118번 · 구주강림(4)<span class="row-who">다같이</span></div>
+            <div class="row-val">73. 이사야 65장<span class="row-who">다같이</span></div>
           </div>
           <div class="row-item">
             <div class="row-label">신앙고백</div>
@@ -1088,31 +1220,27 @@
           </div>
           <div class="row-item">
             <div class="row-label">찬송</div>
-            <div class="row-val">104장<span class="row-who">다같이</span></div>
+            <div class="row-val">321장<span class="row-who">다같이</span></div>
           </div>
           <div class="row-item">
             <div class="row-label">대표기도</div>
-            <div class="row-val">김상금 권사</div>
+            <div class="row-val">한예찬 학생</div>
           </div>
           <div class="row-item">
             <div class="row-label">성도의 교제</div>
             <div class="row-val">다같이</div>
           </div>
           <div class="row-item">
-            <div class="row-label">교회 소식</div>
+            <div class="row-label">교회소식</div>
             <div class="row-val">인도자</div>
-          </div>
-          <div class="row-item">
-            <div class="row-label">보라수료소감문</div>
-            <div class="row-val empty">—</div>
           </div>
           <div class="row-item highlight">
             <div class="row-label">성경봉독</div>
-            <div class="row-val">요한일서 4:9-10 (신 392)</div>
+            <div class="row-val">이사야 65:24~25 (구 1047)</div>
           </div>
           <div class="row-item highlight">
             <div class="row-label">말씀선포</div>
-            <div class="row-val">사랑이 찾아왔습니다 <span class="row-who">(김대원 목사)</span></div>
+            <div class="row-val">먼저 들으시고, 함께 앉게 하시고 <span class="row-who">(김경미 목사)</span></div>
           </div>
           <div class="row-item">
             <div class="row-label">봉헌찬양</div>
@@ -1120,7 +1248,7 @@
           </div>
           <div class="row-item">
             <div class="row-label">축도</div>
-            <div class="row-val">김대원 목사</div>
+            <div class="row-val">김경미 목사</div>
           </div>
           <div class="row-item">
             <div class="row-label">파송의 노래</div>
@@ -1129,8 +1257,8 @@
         </div>
 
         <div class="card-footer-note">
-          <strong>수요예배</strong> · 23. 여정의 진행 (민 9-10장)<br />
-          <strong>다음 주 기도</strong> · 한예찬 학생<br />
+          <div class="footer-note-label">다음 주 예배위원</div>
+          <strong>기도</strong> · 이연아 집사<br />
           <strong>안내위원</strong> · 김상금 권사<br />
           <strong>헌금위원</strong> · 김종열 안수집사
         </div>
@@ -1138,74 +1266,104 @@
       </div>
     </section>
 
-    <!-- 3장: 오늘의 말씀 요약 -->
+    <!-- 3장: 말씀 안에 머무는 삶 -->
     <section class="jubo-card" id="page-3" data-page="3">
       <div class="card-no">3 / 8</div>
       <div class="card-inner">
         <div class="sec-kicker">SERMON SUMMARY</div>
-        <h2 class="sec-title">오늘의 말씀 요약</h2>
-        <div class="sec-sub">설교 말씀을 한 주간 삶의 자리로 가져갑니다</div>
+        <h2 class="sec-title">말씀 안에 머무는 삶</h2>
+        <div class="sec-sub">오늘의 말씀을 한 주간 삶의 자리로 가져갑니다</div>
 
         <div class="sermon-box-head">
-          <div class="sermon-box-title">사랑이 찾아왔습니다</div>
-          <div class="sermon-box-ref">요한일서 4:9-10 (신 392) · 김대원 목사</div>
+          <div class="sermon-box-title">먼저 들으시고, 함께 앉게 하시고</div>
+          <div class="sermon-box-ref">이사야 65장 24~25절 · 김경미 목사</div>
         </div>
 
         <div class="point-lead">
-          사랑은 우리가 품는 감정이나 공로가 아니라, 하나님이 독생자를 세상에 보내어 우리 죄의 제물로 삼으신 실제 사건입니다.
+          하나님은 우리가 말하기 전에 먼저 들으시고, 무너진 일상 속에 다시 찾아오셔서 함께 앉게 하시는 분이십니다.
         </div>
 
         <div class="point-list">
           <div class="point-item">
-            <div class="point-num">1. 사랑은 하나님이 먼저 시작하셨습니다 (9절 전반)</div>
-            <div class="point-text">인간의 사랑은 조건이 따르지만, 하나님의 사랑(아가페)은 자격을 묻지 않고 먼저 찾아옵니다. 부족하고 넘어졌더라도 먼저 찾아오신 하나님께 돌아가면 됩니다.</div>
+            <div class="point-num">1. 부르기 전에 먼저 응답하십니다 (24절)</div>
+            <div class="point-text">힘겹게 돌아왔지만 여전히 지쳐 있던 백성에게 하나님은 먼저 손을 내미셨습니다. 우리가 기도의 말을 다 고르기도 전에, 하나님은 이미 듣고 계시고 한 걸음 먼저 움직이십니다.</div>
           </div>
           <div class="point-item">
-            <div class="point-num">2. 사랑은 독생자를 보내시는 희생으로 나타났습니다 (9절 후반)</div>
-            <div class="point-text">하나님은 가장 소중한 아들을 세상에 보내셨고, 그 목적은 우리를 살리는 것입니다. 사랑은 멀리서 동정하는 것이 아니라 상대의 자리로 내려가 가까이 다가가는 것입니다.</div>
-          </div>
-          <div class="point-item">
-            <div class="point-num">3. 사랑은 십자가에서 완성되어 생명으로 인도합니다 (10절)</div>
-            <div class="point-text">예수님은 우리 죄를 위한 화목제물이 되셨습니다. 자기 의를 내려놓고 용서받은 사람답게, 받은 사랑을 이웃에게 흘려보내며 살아야 합니다.</div>
+            <div class="point-num">2. 해함도 상함도 없는 평화를 약속하십니다 (25절)</div>
+            <div class="point-text">이리와 어린 양이 함께 먹는 모습은, 서로를 두려워하지 않아도 되는 안전한 자리를 뜻합니다. 주님은 주저앉은 우리 마음을 그대로 두지 않으시고, 다시 일어설 따뜻한 공동체로 이끄십니다.</div>
           </div>
           <div class="point-item conclusion">
-            <div class="point-num">결론</div>
-            <div class="point-text">세상의 조건적 사랑과 달리 자격 없는 우리를 먼저 찾아오신 사랑의 빛을 마음에 모시고, 가정과 교회에서 먼저 손 내밀며 그 빛을 비추는 공동체가 되기를 결단합니다.</div>
+            <div class="point-num">맺음</div>
+            <div class="point-text">먼저 들으시고, 함께 앉게 하시는 하나님과 함께 올 한해를 감사히 닫고, 따뜻한 새해를 맞이하는 만나교회 되기를 소망합니다.</div>
           </div>
         </div>
         <div class="gold-bottom-bar"></div>
       </div>
     </section>
 
-    <!-- 4장: 교회 소식 & 헌금 계좌 -->
+    <!-- 4장: 교회 소식 -->
     <section class="jubo-card" id="page-4" data-page="4">
       <div class="card-no">4 / 8</div>
       <div class="card-inner">
         <div class="sec-kicker">CHURCH NEWS</div>
         <h2 class="sec-title">교회 소식</h2>
-        <div class="sec-sub">함께 기도하고, 함께 읽고, 함께 걸어갑니다</div>
+        <div class="sec-sub">감사로 닫는 한 해, 믿음으로 여는 새해</div>
 
         <div class="row-list">
           <div class="news-item">
-            <div class="news-tag">대림절<br />넷째 주일</div>
-            <div class="news-desc">오늘은 대림절 넷째 주일입니다. 대림절은 성탄절 전 4주 동안, 이 땅에 아기 예수로 오신 주님의 초림을 기억하고, 영광 중에 다시 오실 주님의 재림을 사모하며 기다리는 거룩한 절기입니다.</div>
+            <div class="news-head">
+              <span class="news-no">1</span>
+              <span class="news-title">2026년 마지막 주일(송년주일)입니다.</span>
+            </div>
+            <div class="news-desc">여기까지 인도하신 하나님께 감사를 드리며 올 한해를 감사로 닫고, 믿음으로 여는 2027년이 되길 바랍니다.</div>
           </div>
+
           <div class="news-item">
-            <div class="news-tag">수요성경공부</div>
-            <div class="news-desc">수요 성경공부가 진행 중입니다.<br /><strong>1. 하나님의 구원 경영</strong><br />매주 수요일 오전 10시<br /><strong>2. 엣지 성경</strong><br />매주 수요일 오후 7:30<br /><span class="row-who">23. 여정의 진행 (민&nbsp;9-10장)</span></div>
+            <div class="news-head">
+              <span class="news-no">2</span>
+              <span class="news-title">임직 축하</span>
+            </div>
+            <div class="news-desc">
+              12월 25일(금) 성탄감사예배 가운데 취임하신 분들을 진심으로 축하드립니다.
+              <div class="ord-list">
+                <div class="ord-row"><span class="ord-role">안수집사</span><span class="ord-name">김종열, 이승철</span></div>
+                <div class="ord-row"><span class="ord-role">권사</span><span class="ord-name">문정순, 김상금</span></div>
+              </div>
+            </div>
           </div>
+
           <div class="news-item">
-            <div class="news-tag">성탄감사예배</div>
-            <div class="news-desc">25일(금) 성탄감사예배를 드립니다.<br />또한 임직식이 있습니다.<br /><span class="row-who">임직자 : 김종열 안수집사, 이승철 안수집사, 문정순 권사, 김상금 권사</span></div>
+            <div class="news-head">
+              <span class="news-no">3</span>
+              <span class="news-title">수요 성경공부</span>
+            </div>
+            <div class="news-desc">
+              <div class="study-row"><span class="study-name">1) 하나님의 구원 경영</span><span class="study-time">매주 수요일 오전 10시</span></div>
+              <div class="study-row"><span class="study-name">2) 엣지 성경</span><span class="study-time">매주 수요일 오후 7:30</span></div>
+              <div class="study-ref">민 11:1-17; 13:1-14:25 · 24. 여정의 기로</div>
+            </div>
           </div>
+
           <div class="news-item">
-            <div class="news-tag">말씀데이트</div>
-            <div class="news-desc">구약성경통독 “말씀데이트”가 계속되고 있습니다. 은혜의 완주를 끝까지 응원합니다.<br />12.21(월) 나훔, 하박국, 스바냐<br />12.22(화) 스가랴 1장 ~ 14장<br />12.23(수) 학개, 말라기<br />12.24(목) 구약 완주 감사 묵상, 말씀이 성탄의 빛으로!</div>
+            <div class="news-head">
+              <span class="news-no">4</span>
+              <span class="news-title">송구영신예배</span>
+            </div>
+            <div class="news-desc">
+              <div class="kv-row"><span class="kv-k">일시</span><span class="kv-v">2026년 12월 31일(목) 오후 10:30</span></div>
+              <div class="kv-row"><span class="kv-k">장소</span><span class="kv-v">만나교회 예배당</span></div>
+              <div class="kv-row"><span class="kv-k">순서</span><span class="kv-v">1부 - 2027년 목회 발표 및 직분자 발표<br />2부 - 예배 (기도 : 강화자 권사)</span></div>
+            </div>
           </div>
         </div>
 
+        <div class="verse-box">
+          <div class="verse-text">주의 은택으로 한 해를 관 씌우시니<br />주의 길에는 기름 방울이 떨어지며</div>
+          <div class="verse-ref">시편 65편 11절</div>
+        </div>
+
         <div class="account-box">
-          <div class="account-label">온라인 헌금 · 교회 계좌</div>
+          <div class="account-label">온라인 헌금 안내</div>
           <div class="account-num">농협 351-1206-1805-93</div>
           <div class="account-num">신협 131-022-276124</div>
           <div class="account-note">예금주 · 만나교회</div>
@@ -1220,16 +1378,10 @@
       <div class="card-inner">
         <div class="sec-kicker">MINISTRY CALENDAR</div>
         <h2 class="sec-title">목회 일정</h2>
-        <div class="sec-sub">2026년 12월 · 2027년</div>
-
-        <div class="motto-box">
-          <div class="motto-box-label">2027년 표어</div>
-          <div class="motto-box-text">성령이 주신 하나 됨,<br />우리가 함께 지켜 갑니다</div>
-          <div class="motto-box-ref">에베소서 4:3 · 사도행전 1:8</div>
-        </div>
+        <div class="sec-sub">2026년 12월 · 2027년 1월</div>
 
         <div class="sched-block">
-          <div class="sched-block-title">2026년 12월</div>
+          <div class="sched-block-title">2026년 12월 교회 일정</div>
           <div class="sched-row">
             <div class="sched-when">12/4(금)</div>
             <div class="sched-what">월삭기도회<span class="sub">매월 첫 주 금요일 오후 8:00</span></div>
@@ -1240,9 +1392,7 @@
           </div>
           <div class="sched-row">
             <div class="sched-when">12/13(일)</div>
-            <div class="sched-what">대림절 셋째 주일
-              <span class="sub">예배 후 공동의회 — 2026-27년 예결산 · 항존직 투표</span>
-            </div>
+            <div class="sched-what">대림절 셋째 주일</div>
           </div>
           <div class="sched-row">
             <div class="sched-when">12/20(일)</div>
@@ -1250,15 +1400,15 @@
           </div>
           <div class="sched-row">
             <div class="sched-when">12/25(금)</div>
-            <div class="sched-what">성탄예배<span class="sub">임직식</span></div>
+            <div class="sched-what">성탄예배</div>
           </div>
           <div class="sched-row">
             <div class="sched-when">12/27(일)</div>
-            <div class="sched-what">틴즈예배</div>
+            <div class="sched-what">틴즈예배<span class="now-badge">오늘</span></div>
           </div>
           <div class="sched-row">
             <div class="sched-when">12/31(목)</div>
-            <div class="sched-what">송구영신예배</div>
+            <div class="sched-what">송구영신예배<span class="sub">오후 10:30 · 만나교회 예배당</span></div>
           </div>
         </div>
 
@@ -1266,117 +1416,73 @@
           <div class="sched-block-title">2027년 1월</div>
           <div class="sched-row">
             <div class="sched-when">1/3(일)</div>
-            <div class="sched-what">신년주일 · 제직헌신예배<span class="sub">외부 강사</span></div>
+            <div class="sched-what">신년주일 · 제직헌신예배</div>
+          </div>
+          <div class="sched-row">
+            <div class="sched-when">1/8(금)</div>
+            <div class="sched-what">월삭기도회</div>
           </div>
           <div class="sched-row">
             <div class="sched-when">1/10(일)</div>
-            <div class="sched-what">창립기념주일 · 주님수세주일<span class="sub">단체사진</span></div>
+            <div class="sched-what">창립기념주일 · 주님수세주일</div>
           </div>
           <div class="sched-row">
             <div class="sched-when">1/31(일)</div>
-            <div class="sched-what">성찬식 · 만나 마당 「토양」<span class="sub">발대식 · 태신자 작정</span></div>
+            <div class="sched-what">성찬식 · 만나 마당 「토양」 발대식<span class="sub">태신자 작정</span></div>
           </div>
-          <div class="sched-note quote">기도로 준비하는 2027년,<br />그 시간 속에 이미 하나님의 돌보심이 흐릅니다.</div>
-        </div>
-
-
-        <div class="sched-block">
-          <div class="sched-block-title">만나 마당 · 12개월 주제</div>
-          <div class="theme-chips" aria-label="만나 마당 12개월 주제">
-            <span class="theme-chip"><b>1월</b>토양</span>
-            <span class="theme-chip"><b>2월</b>성령</span>
-            <span class="theme-chip"><b>3월</b>인맥</span>
-            <span class="theme-chip"><b>4월</b>친절</span>
-            <span class="theme-chip"><b>5월</b>사랑</span>
-            <span class="theme-chip"><b>6월</b>감동</span>
-            <span class="theme-chip"><b>7월</b>열정</span>
-            <span class="theme-chip"><b>8월</b>축복</span>
-            <span class="theme-chip"><b>9월</b>생명</span>
-            <span class="theme-chip"><b>10월</b>정착</span>
-            <span class="theme-chip"><b>11월</b>양육</span>
-            <span class="theme-chip"><b>12월</b>부흥</span>
-          </div>
+          <div class="sched-note quote">감사로 닫은 2026년,<br />믿음으로 여는 2027년을 기도로 준비합니다.</div>
         </div>
         <div class="gold-bottom-bar"></div>
       </div>
     </section>
 
-    <!-- 6장: 말씀데이트 · 성경통독표 -->
+    <!-- 6장: 2026 만나교회 스케치 -->
     <section class="jubo-card" id="page-6" data-page="6">
       <div class="card-no">6 / 8</div>
       <div class="card-inner">
-        <div class="sec-kicker">BIBLE READING</div>
-        <h2 class="sec-title">말씀데이트 · 성경통독표</h2>
-        <div class="sec-sub">엣지 구약1 · 05 광야 이야기 (21~25과)</div>
+        <div class="sec-kicker">2026 SKETCH</div>
+        <h2 class="sec-title">2026 만나교회 스케치</h2>
+        <div class="sec-sub">한 해를 돌아보며 감사를 나눕니다</div>
 
-        <div id="readingList">
-          <div class="reading-sec">
-            <div class="reading-sec-head">
-              <span class="reading-sec-num">05</span>
-              <span class="reading-sec-name">광야 이야기</span>
+        <div class="motto-box">
+          <div class="motto-box-label">2026년 표어</div>
+          <div class="motto-box-text">배움으로 성장하고<br />섬김으로 성숙하는 교회</div>
+        </div>
+
+        <div class="sketch-card">
+          <div class="sketch-ref">에베소서 4장 13절</div>
+          <p class="sketch-text">만나교회 모든 성도가 '배움'을 통해 신앙의 '성장'을 이루고, '섬김'을 통해 인격의 '성숙'을 이루는 한 해가 되기를 소망합니다.</p>
+          <p class="sketch-text">말씀을 아는 것은 곧 하나님을 아는 것입니다. 에베소서 4장 13절의 말씀처럼 하나님의 아들을 믿는 것과 아는 것이 '하나'가 되어야 합니다. 따라서 힘써 하나님(성경)을 배우고, 앞에서 그치는 것이 아니라 '그리스도의 장성한 분량'에까지 성숙해야 합니다. 만나교회 모든 성도가 배움의 기쁨과 섬김의 감격을 통해 '온전한 사람'으로 함께 자라가는 복된 한 해가 되기를 간절히 기도합니다.</p>
+          <div class="sketch-sign">만나교회 · 담임목사 김대원</div>
+        </div>
+
+        <div class="sched-block">
+          <div class="sched-block-title">연말 감사 나눔 · 한 해의 세 열매</div>
+          <div class="gratitude-grid">
+            <div class="gratitude-cell">
+              <div class="gratitude-word">배움</div>
+              <div class="gratitude-line">힘써 하나님(성경)을 배우는 기쁨</div>
             </div>
-            <div class="reading-row" data-key="jubo_read_21">
-              <div class="reading-left">
-                <span class="reading-check"></span>
-                <span class="reading-title">21. 여정의 준비(1) - 순종</span>
-              </div>
-              <span class="reading-ref">민 1:1-2:2</span>
+            <div class="gratitude-cell">
+              <div class="gratitude-word">섬김</div>
+              <div class="gratitude-line">인격의 성숙을 이루는 감격</div>
             </div>
-            <div class="reading-row" data-key="jubo_read_22">
-              <div class="reading-left">
-                <span class="reading-check"></span>
-                <span class="reading-title">22. 여정의 준비(2) - 정결</span>
-              </div>
-              <span class="reading-ref">민 5:1-10; 6:1-12</span>
-            </div>
-            <div class="reading-row now" data-key="jubo_read_23">
-              <div class="reading-left">
-                <span class="reading-check"></span>
-                <span class="reading-title">23. 여정의 진행<span class="now-badge">이번 주</span></span>
-              </div>
-              <span class="reading-ref">민 9-10장</span>
-            </div>
-            <div class="reading-row" data-key="jubo_read_24">
-              <div class="reading-left">
-                <span class="reading-check"></span>
-                <span class="reading-title">24. 여정의 기로</span>
-              </div>
-              <span class="reading-ref">민 11:1-17; 13:1-14:25</span>
-            </div>
-            <div class="reading-row" data-key="jubo_read_25">
-              <div class="reading-left">
-                <span class="reading-check"></span>
-                <span class="reading-title">25. 여정의 회고</span>
-              </div>
-              <span class="reading-ref">민 33:1-34:12</span>
+            <div class="gratitude-cell">
+              <div class="gratitude-word">감사</div>
+              <div class="gratitude-line">주의 은택으로 한 해를 관 씌우심</div>
             </div>
           </div>
+        </div>
 
-          <div class="sched-block">
-            <div class="sched-block-title">말씀데이트 · 12.21~12.24 통독 본문</div>
-            <div class="sched-row">
-              <div class="sched-when">12.21(월)</div>
-              <div class="sched-what">나훔, 하박국, 스바냐</div>
-            </div>
-            <div class="sched-row">
-              <div class="sched-when">12.22(화)</div>
-              <div class="sched-what">스가랴 1장 ~ 14장</div>
-            </div>
-            <div class="sched-row">
-              <div class="sched-when">12.23(수)</div>
-              <div class="sched-what">학개, 말라기</div>
-            </div>
-            <div class="sched-row">
-              <div class="sched-when">12.24(목)</div>
-              <div class="sched-what">구약 완주 감사 묵상, 말씀이 성탄의 빛으로!</div>
-            </div>
-          </div>
+        <div class="sketch-verse">
+          <div class="verse-text">주의 은택으로 한 해를 관 씌우시니<br />주의 길에는 기름 방울이 떨어지며</div>
+          <div class="verse-ref">시편 65편 11절</div>
         </div>
         <div class="gold-bottom-bar"></div>
       </div>
     </section>
 
-    <!-- 7장: 교회 안내 & 소개 -->
+    <!-- 7장: 교회 안내 -->
     <section class="jubo-card" id="page-7" data-page="7">
       <div class="card-no">7 / 8</div>
       <div class="card-inner">
@@ -1403,7 +1509,7 @@
           </div>
           <div class="row-item">
             <div class="row-label">교역자 연락처</div>
-            <div class="row-val">김대원 010-2613-4620<br />김경미 010-5053-2554</div>
+            <div class="row-val">김대원 목사 010-2613-4620<br />김경미 목사 010-5053-2554</div>
           </div>
           <div class="row-item">
             <div class="row-label">반주</div>
@@ -1411,7 +1517,7 @@
           </div>
           <div class="row-item">
             <div class="row-label">차량 운행</div>
-            <div class="row-val">제철 10:10 · 와우 10:15 · 센텀유블레스 10:20</div>
+            <div class="row-val">제철 10:10 · 와우 10:17<br />성호1차 10:30</div>
           </div>
         </div>
 
@@ -1420,7 +1526,7 @@
           <div class="row-list">
             <div class="row-item">
               <div class="row-label">주일예배</div>
-              <div class="row-val">주일 오전 11시</div>
+              <div class="row-val">주일 오전 11:00</div>
             </div>
             <div class="row-item">
               <div class="row-label">새벽기도회</div>
@@ -1428,13 +1534,20 @@
             </div>
             <div class="row-item">
               <div class="row-label">수요성경공부</div>
-              <div class="row-val">수요일 오전 10:00 · 오후 7:30</div>
+              <div class="row-val">오전 10:00 · 오후 7:30</div>
             </div>
             <div class="row-item">
               <div class="row-label">월삭기도회</div>
               <div class="row-val">매월 첫 주 금요일 오후 8:00</div>
             </div>
           </div>
+        </div>
+
+        <div class="account-box">
+          <div class="account-label">온라인 헌금 안내</div>
+          <div class="account-num">농협 351-1206-1805-93</div>
+          <div class="account-num">신협 131-022-276124</div>
+          <div class="account-note">예금주 · 만나교회</div>
         </div>
 
         <div class="intro-block">
@@ -1652,47 +1765,6 @@
         init();
       }
       window.addEventListener("load", computeActive, false);
-
-      // 말씀데이트 체크 상태 localStorage 연동 (각 항목별 키 분리)
-      function initReading() {
-        var rows = [];
-        var list = document.querySelectorAll(".reading-row");
-        for (var i = 0; i < list.length; i++) rows.push(list[i]);
-        var countEl = document.getElementById("readingCount");
-
-        function updateReadingUI() {
-          var done = 0;
-          for (var k = 0; k < rows.length; k++) {
-            var row = rows[k];
-            var key = row.getAttribute("data-key");
-            var isDone = false;
-            try { isDone = localStorage.getItem(key) === "1"; } catch (e) {}
-            row.className = isDone ? "reading-row done" : "reading-row";
-            var check = row.querySelector(".reading-check");
-            if (check) check.textContent = isDone ? "\u2713" : "";
-            if (isDone) done++;
-          }
-          if (countEl) countEl.textContent = done + " / " + rows.length + " 완료";
-        }
-
-        for (var j = 0; j < rows.length; j++) {
-          (function (row) {
-            row.addEventListener("click", function () {
-              var key = row.getAttribute("data-key");
-              var next = "1";
-              try { next = localStorage.getItem(key) === "1" ? "0" : "1"; localStorage.setItem(key, next); } catch (e) {}
-              updateReadingUI();
-            }, false);
-          })(rows[j]);
-        }
-        updateReadingUI();
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initReading, false);
-      } else {
-        initReading();
-      }
     })();
   </script>
 </body>
